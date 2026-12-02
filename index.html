@@ -3,11 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Daasboard de clima</title>
     <script src="/JS/main.js"></script>
 
 </head>
+
+
 <body>
     
+    <header>Dashboard de Clima</header> 
+
+    <main>
+        <!--Sección de busqueda y filtro-->
+        <section>
+            <form action="" id="search-form">
+                <input type="text" id="city-input" placeholder="Escribe el nombre de la ciudad">
+                <button id="search-button" type="submit">Buscar</button>
+            </form>
+
+            <div id="unit-controls">
+                
+                <button type="button" id="btn-celcius" data-unit="celcius">°C</button>
+                <button type="button" id="btn-fahrenheit">°F</button>
+            </div>
+        </section>
+
+    </main>
+
+
 </body>
 </html> 
