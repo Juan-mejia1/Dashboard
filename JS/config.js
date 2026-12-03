@@ -1,7 +1,7 @@
 export const API_CONFIG={
     GEOCODING_URL: 'https://geocoding-api.open-meteo.com/v1/search', //obtiene las coordenadas (lailud y longitud) de la ciudad
     WEATHER_URL: 'https://api.open-meteo.com/v1/forecast', // Obtiene el clima real usando las coordenadas
-    RESULT_LIMIR: 10,
+    RESULTS_LIMIT: 10,
     LENGUAGE: 'es'
 };
 
