@@ -1,6 +1,6 @@
 // para consumir los datos de Open-Mateo
 
-import { API_CONFIG } from "../config";
+import { API_CONFIG } from "../config";// importamos las direcciones web 
 
 /*
     Busca ciudades por nombre en la API de Geocodificación.
@@ -8,27 +8,36 @@ import { API_CONFIG } from "../config";
  */
 
 export async function buscarSitio(nombreCiudad) {
-    const params = new URLSearchParams({
-        name:nombreCiudad,
+    const params = new URLSearchParams({ //parametros para la API 
+
+        //le pasamos los parametros para el arreglo que nos regresa a API
+        name:nombreCiudad, 
         count: API_CONFIG.RESULTS_LIMIT,
         language: API_CONFIG.LENGUAGE,
         format:'json' 
     });   
 }
 
+/*Aqui se une la direccon que obtiene las coordenas 
+    * con los parametrso de arriba con el signo ?
+*/
 const url = `${API_CONFIG.GEOCODING_URL}?${params.toString()}`;
 
 try {
-    const response = await fetch(url);
+    const response = await fetch(url);//buscamos los datos
 
+    //segun el resultado de la consulta
     if (!response.ok){
+        //excepcion por si ocurre un error para saltar al catch
         throw new Error(`Error HTTP en geocodificación : ${response.status}`)
     }
 
+    //Convertimos los datos obtenidos en un objeto
     const data = await response.json();
+
+    //results es donde Open-Mateo garda las ciudades
     // Si Open-Meteo no encuentra la ciudad, no envía "results", por eso devolvemos []
     return data.results ??[];
 } catch(error){
-    console.error('Fallo al buscar ciudades:', error);
     throw new Error('No fue posible conectar con el servicio de búsqueda de ciudades.');
     }
