@@ -41,3 +41,33 @@ try {
 } catch(error){
     throw new Error('No fue posible conectar con el servicio de búsqueda de ciudades.');
     }
+
+
+    // aqui se obtiene el clima utilizando las coordenadas( latitud y longitud)
+export async function BuscarClima(latitude,longitude, unit = "celcius"){
+    const params = new URLSearchParams({
+        latitude,
+        longitude,
+        current: "temperature_2m, wind_speed_10m, weather_code",
+        daily: "weather_code. temperature_2m_max, temperature_2m_min",
+        forecast_days:5,
+        temperature_unit:unit,
+        wind_speed_unit:"km/h",
+        timezone:"auto"
+    });
+
+    const url = `${API_CONFIG.WEATHER_URL}?${params.toString()}`;
+
+    try{
+        const response = await fetch(url);
+        if (!response.ok){
+            throw new Error(`Error al consultar clima: ${response.status}`);
+        }
+
+        const data = await response.json();
+        return data;
+    }catch(Error){
+        throw new Error("No fue posible obtener el clima, intenta de nuevo o más tarde")
+    }
+    
+}
