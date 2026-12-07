@@ -25,9 +25,9 @@ export function formatForecastDate(isoDate) {
     if (!isoDate) return '';
   // Agregamos 'T00:00:00' para evitar que JavaScript reste un día por diferencia horaria UTC
     const date = new Date(`${isoDate}T00:00:00`);
-    return date.toLocaleDateString('es-ES', {
+    return date.toLocaleDateString('es-ES',{
     weekday: 'short',
     day: 'numeric',
     month: 'short'
-    );
+    });
 }
