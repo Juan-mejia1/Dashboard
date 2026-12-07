@@ -54,5 +54,21 @@ export function guardarCiudadHitorial (){
     }
 
     return updatedHistory;
-    
+
+}
+
+/**
+ * Elimina una ciudad específica del historial por su ID.
+ */
+export function removeCityFromHistory(cityId) {
+    const currentHistory = getSearchHistory();
+    const updatedHistory = currentHistory.filter((item) => item.id !== cityId);
+
+    try {
+    localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(updatedHistory));
+    } catch (error) {
+    console.error('No se pudo actualizar el historial tras eliminar:', error);
+    }
+
+    return updatedHistory;
 }
