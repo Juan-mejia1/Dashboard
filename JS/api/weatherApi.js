@@ -1,12 +1,11 @@
 // para consumir los datos de Open-Mateo
 
-import { API_CONFIG } from "../config";// importamos las direcciones web 
+import { API_CONFIG } from "../config"; // importamos la variable que contiene la Url
 
 /*
     Busca ciudades por nombre en la API de Geocodificación.
     Retorna un arreglo de coincidencias (puede ser vacío si no hay resultados).
  */
-
 export async function buscarSitio(nombreCiudad) {
     const params = new URLSearchParams({ //parametros para la API 
 

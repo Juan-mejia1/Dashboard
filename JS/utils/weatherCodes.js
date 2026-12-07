@@ -32,6 +32,6 @@ const WMO_CODES = {
 
 export function ObtenerdescripcionClima(code){
     //si el codigo existe dentro de la lsita lo retorna,  sino retorna un mensaje
-    //si WMO_CODES[code] es undefined devuelve el texto
-    return WMO_CODES[code] ?? "Estado del clima desconocido"
+    //si WMO_CODES[code] no existe o es undefined devuelve el texto...
+    return WMO_CODES[code] ?? "Estado del clima desconocido" //
 }
