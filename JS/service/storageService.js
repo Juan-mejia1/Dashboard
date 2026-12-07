@@ -72,3 +72,15 @@ export function removeCityFromHistory(cityId) {
 
     return updatedHistory;
 }
+
+/**
+ * Obtiene la unidad de temperatura guardada ('celsius' o 'fahrenheit').
+ */
+export function getSavedUnit() {
+    try {
+    const unit = localStorage.getItem(STORAGE_KEYS.UNIT);
+    return unit === 'fahrenheit' ? 'fahrenheit' : APP_RULES.DEFAULT_UNIT;
+    } catch {
+    return APP_RULES.DEFAULT_UNIT;
+    }
+}
