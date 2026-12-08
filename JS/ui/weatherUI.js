@@ -15,3 +15,18 @@ const elements = {
     btnFahrenheit: document.getElementById('btn-fahrenheit')
 };
 
+/**
+ * Controla el estado visual de carga y bloquea/desbloquea el botón de búsqueda.
+ */
+export function setLoadingState(isLoading, message = 'Consultando...') {
+    elements.searchBtn.disabled = isLoading;
+    elements.cityInput.disabled = isLoading;
+    elements.searchBtn.textContent = isLoading ? 'Buscando...' : 'Buscar';
+
+    if (isLoading) {
+        showStatusMessage(message, 'loading');
+    } else {
+        clearStatusMessage();
+    }
+}
+
