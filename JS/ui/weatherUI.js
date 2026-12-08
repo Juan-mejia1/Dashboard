@@ -101,3 +101,43 @@ export function renderCurrentWeather(city, weatherData, unit) {
 
     elements.currentWeatherCard.hidden = false;
 }
+
+/**
+ * Reto adicional #2: Renderiza el pronóstico de los próximos 5 días (máxima y mínima).
+ */
+export function renderForecast5Days(dailyData, unit) {
+    if (!dailyData || !dailyData.time) {
+    elements.extraFeatureCard.hidden = true;
+    return;
+    }
+
+
+    const unitSymbol = unit === 'fahrenheit' ? '°F' : '°C';
+
+  // Construimos cada día recorriendo los arreglos paralelos que entrega Open-Meteo
+    const daysHtml = dailyData.time.map((dateStr, index) => {
+    const formattedDate = formatForecastDate(dateStr);
+    const description = getWeatherDescription(dailyData.weather_code[index]);
+    const maxTemp = Math.round(dailyData.temperature_2m_max[index]);
+    const minTemp = Math.round(dailyData.temperature_2m_min[index]);
+
+    return `
+        <li class="forecast-item">
+        <span class="forecast-date">${formattedDate}</span>
+        <span class="forecast-desc">${description}</span>
+        <span class="forecast-temps">
+        <strong>Máx:</strong> ${maxTemp}${unitSymbol} / <strong>Mín:</strong> ${minTemp}${unitSymbol}
+        </span>
+        </li>
+    `;
+    }).join('');
+
+    elements.extraFeatureCard.innerHTML = `
+    <h3>Pronóstico próximos 5 días</h3>
+    <ul class="forecast-list">
+        ${daysHtml}
+    </ul>
+    `;
+
+    elements.extraFeatureCard.hidden = false;
+}
