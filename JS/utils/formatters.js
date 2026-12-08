@@ -2,7 +2,7 @@
 
 
 // Open-Mateo nos envia texto en Formato ISO "2026-12-03T16:30"
-export function horaLocal(isoDateTime){
+export function formatLocalTime(isoDateTime){
 
     /*si el dato vieen vacio o no teien la separación entre la fecha y la hora "T"
         para que el programa no se rompa retornamos "--:--"
@@ -16,7 +16,7 @@ export function horaLocal(isoDateTime){
 }
 
 //Desesturcturación, Le pasamos propiedades como parametros
-export function formatoLocal({name,admin1,country}){
+export function formatLocationLabel({name,admin1,country}){
 
     //.filtrer(Boleean) recorre el arreglo y elimina cualquier espacio vacio
     //el .join toma los elementos que fueron validos y los ppega en un solo texto para separarlos por una comma (,)
