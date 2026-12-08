@@ -141,3 +141,40 @@ export function renderForecast5Days(dailyData, unit) {
 
     elements.extraFeatureCard.hidden = false;
 }
+
+/**
+ * Renderiza el historial de búsquedas recientes con eventos para consultar y eliminar.
+ */
+export function renderHistory(historyList, onSelectHistoryCity, onDeleteHistoryCity) {
+    elements.historyList.innerHTML = '';
+
+    if (historyList.length === 0) {
+    elements.historyList.innerHTML = '<li class="empty-history">No hay búsquedas recientes.</li>';
+    return;
+    }
+
+    historyList.forEach((city) => {
+    const li = document.createElement('li');
+    li.className = 'history-item';
+
+    const selectBtn = document.createElement('button');
+    selectBtn.type = 'button';
+    selectBtn.className = 'history-select-btn';
+    selectBtn.textContent = formatLocationLabel({
+        name: city.name,
+        admin1: city.admin1,
+        country: city.country
+    });
+    selectBtn.addEventListener('click', () => onSelectHistoryCity(city));
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.className = 'history-delete-btn';
+    deleteBtn.textContent = 'Eliminar';
+    deleteBtn.addEventListener('click', () => onDeleteHistoryCity(city.id));
+
+    li.appendChild(selectBtn);
+    li.appendChild(deleteBtn);
+    elements.historyList.appendChild(li);
+    });
+}
