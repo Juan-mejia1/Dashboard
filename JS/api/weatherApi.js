@@ -18,7 +18,8 @@ export async function buscarSitio(nombreCiudad) {
 }
 
 /*Aqui se une la direccon que obtiene las coordenas 
-    * con los parametrso de arriba con el signo ?
+    * con los parametros de arriba
+    despues del signo ? se lle indica al servidor los datos adicionales de la petición
 */
 const url = `${API_CONFIG.GEOCODING_URL}?${params.toString()}`;
 
@@ -34,7 +35,7 @@ try {
     //Convertimos los datos obtenidos en un objeto
     const data = await response.json();
 
-    //results es donde Open-Mateo garda las ciudades
+    //results es donde Open-Mateo guarda las ciudades
     // Si Open-Meteo no encuentra la ciudad, no envía "results", por eso devolvemos []
     return data.results ??[];
 } catch(error){
@@ -63,10 +64,13 @@ export async function BuscarClima(latitude,longitude, unit = "celcius"){
             throw new Error(`Error al consultar clima: ${response.status}`);
         }
 
+        //Como los datos vienen curdos los convertimos a un objeto
         const data = await response.json();
-        return data;
+        //operador de coalescencia(devuelve el valor de la derecha si lo de la izquierda es undefined)
+        return data.results ?? [];
     }catch(Error){
         throw new Error("No fue posible obtener el clima, intenta de nuevo o más tarde")
     }
     
 }
+
