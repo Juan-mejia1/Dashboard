@@ -68,3 +68,36 @@ export function renderCityOptions(cities, onSelectCity) {
 
     elements.cityOptionsContainer.hidden = false;
 }
+
+export function hideCityOptions() {
+    elements.cityOptionsContainer.hidden = true;
+    elements.cityOptionsList.innerHTML = '';
+}
+
+/**
+ * Dibuja la tarjeta principal con el clima actual de la ciudad seleccionada.
+ */
+export function renderCurrentWeather(city, weatherData, unit) {
+    const { current } = weatherData;
+    const unitSymbol = unit === 'fahrenheit' ? '°F' : '°C';
+    const regionAndCountry = [city.admin1, city.country].filter(Boolean).join(', ');
+    const description = getWeatherDescription(current.weather_code);
+    const localTime = formatLocalTime(current.time);
+
+    elements.currentWeatherCard.innerHTML = `
+    <div class="weather-header">
+        <h2>${city.name}</h2>
+        ${regionAndCountry ? `<p class="location-subtitle">${regionAndCountry}</p>` : ''}
+    </div>
+    <div class="weather-main">
+        <p class="temperature">${Math.round(current.temperature_2m)} ${unitSymbol}</p>
+        <p class="weather-desc">${description}</p>
+    </div>
+    <div class="weather-details">
+        <p><strong>Viento:</strong> ${current.wind_speed_10m} km/h</p>
+        <p><strong>Hora de la medición:</strong> ${localTime}</p>
+    </div>
+    `;
+
+    elements.currentWeatherCard.hidden = false;
+}
