@@ -30,3 +30,13 @@ export function setLoadingState(isLoading, message = 'Consultando...') {
     }
 }
 
+/**
+ * Muestra mensajes informativos o de error en pantalla.
+ */
+export function showStatusMessage(message, type = 'error') {
+    elements.statusContainer.innerHTML = `<p class="status-msg status-${type}">${message}</p>`;
+}
+
+export function clearStatusMessage() {
+    elements.statusContainer.innerHTML = '';
+}
