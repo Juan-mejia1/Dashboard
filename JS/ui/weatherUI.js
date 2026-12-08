@@ -178,3 +178,11 @@ export function renderHistory(historyList, onSelectHistoryCity, onDeleteHistoryC
     elements.historyList.appendChild(li);
     });
 }
+
+/**
+ * Actualiza el estado visual activo de los botones °C y °F.
+ */
+export function updateUnitButtons(activeUnit) {
+    elements.btnCelsius.classList.toggle('active', activeUnit === 'celsius');
+    elements.btnFahrenheit.classList.toggle('active', activeUnit === 'fahrenheit');
+}
