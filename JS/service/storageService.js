@@ -84,3 +84,14 @@ export function getSavedUnit() {
     return APP_RULES.DEFAULT_UNIT;
     }
 }
+
+/**
+ * Guarda la preferencia de unidad de temperatura.
+ */
+export function saveUnit(unit) {
+    try {
+    localStorage.setItem(STORAGE_KEYS.UNIT, unit);
+    } catch (error) {
+    console.error('No se pudo guardar la unidad de temperatura:', error);
+    }
+}
