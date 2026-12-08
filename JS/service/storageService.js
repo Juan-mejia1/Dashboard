@@ -1,4 +1,4 @@
-import { STORAGE_KEYS } from "../config";
+import { STORAGE_KEYS, APP_RULES } from "../config.js";
 
 //obtenemos el historial de ciudades
 // si no existen o el JSON está corrupto se limpia el error
@@ -36,7 +36,7 @@ export function getSearchHistory(){
  */
 
 export function saveCityToHistory(city) {
-    currentHistory = getSearchHistory();//primero se lee el historial actual
+    const currentHistory = getSearchHistory();//primero se lee el historial actual
 
     /* aqui filtramos el historial y solo dejamos pasar 
     ***las ciudades que no tengan el mismo id de la ciudad que se esta guardando, para evitar duplicados

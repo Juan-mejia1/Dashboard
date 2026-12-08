@@ -30,7 +30,7 @@ const WMO_CODES = {
     99: 'Tormenta eléctrica con granizo fuerte'
 };
 
-export function ObtenerdescripcionClima(code){
+export function getWeatherDescription(code){
     //si el codigo existe dentro de la lsita lo retorna,  sino retorna un mensaje
     //si WMO_CODES[code] no existe o es undefined devuelve el texto...
     return WMO_CODES[code] ?? "Estado del clima desconocido" //
