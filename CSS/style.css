@@ -1,0 +1,170 @@
+/* 1. BASE Y CELULAR (Mobile-First) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  padding: 16px;
+}
+
+header, main {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 16px;
+}
+
+/* Buscador y botones °C / °F */
+#search-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+#search-form, #unit-controls {
+  display: flex;
+  gap: 8px;
+}
+
+#city-input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#search-btn, #unit-controls button.active {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+/* Mensajes de carga y error */
+.status-msg {
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.status-loading {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.status-error {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+/* Tarjetas (Cards) */
+#city-options-container,
+#current-weather-card,
+#extra-feature-card,
+#history-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Contenedor principal (1 columna en celular) */
+#dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.temperature {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.weather-details {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Listas internas (opciones, pronóstico e historial) */
+#city-options-list li,
+.forecast-item,
+.history-item {
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.city-option-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-select-btn {
+  border: none;
+  padding: 0;
+  color: #2563eb;
+}
+
+.history-delete-btn {
+  border-color: #dc2626;
+  color: #dc2626;
+  padding: 4px 8px;
+}
+
+/* 2. TABLET (desde 600px) */
+@media (min-width: 600px) {
+  #search-section {
+    flex-direction: row;
+  }
+
+  #search-form {
+    flex: 1;
+  }
+
+  .forecast-item {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+/* 3. ESCRITORIO (desde 900px) */
+@media (min-width: 900px) {
+  #dashboard-grid {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
