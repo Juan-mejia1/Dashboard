@@ -15,12 +15,15 @@ export function horaLocal(isoDateTime){
     return isoDateTime.split('T')[1]; 
 }
 
+//Desesturcturación, Le pasamos propiedades como parametros
 export function formatoLocal({name,admin1,country}){
 
+    //.filtrer(Boleean) recorre el arreglo y elimina cualquier espacio vacio
+    //el .join toma los elementos que fueron validos y los ppega en un solo texto para separarlos por una comma (,)
     return [name,admin1,country].filter(Boolean).join(', ')
 }
 
-// convertir la fecha en formato en Día y mes
+// convertir la fecha en formato Día y mes
 export function formatForecastDate(isoDate) {
     if (!isoDate) return '';
   // Agregamos 'T00:00:00' para evitar que JavaScript reste un día por diferencia horaria UTC
