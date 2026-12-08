@@ -40,3 +40,31 @@ export function showStatusMessage(message, type = 'error') {
 export function clearStatusMessage() {
     elements.statusContainer.innerHTML = '';
 }
+
+
+/**
+ * Renderiza la lista de opciones cuando una búsqueda devuelve varias ciudades.
+ * Recibe un callback (onSelectCity) que se ejecutará cuando el usuario elija una.
+ */
+export function renderCityOptions(cities, onSelectCity) {
+    elements.cityOptionsList.innerHTML = '';
+
+    cities.forEach((city) => {
+        const li = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'city-option-btn';
+
+        const subtitle = [city.admin1, city.country].filter(Boolean).join(', ');
+        button.innerHTML = `
+        <strong>${city.name}</strong>
+        ${subtitle ? `<span>${subtitle}</span>` : ''}
+        `;
+
+        button.addEventListener('click', () => onSelectCity(city));
+        li.appendChild(button);
+        elements.cityOptionsList.appendChild(li);
+    });
+
+    elements.cityOptionsContainer.hidden = false;
+}
